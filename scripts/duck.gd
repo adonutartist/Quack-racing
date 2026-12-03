@@ -133,7 +133,10 @@ func setup_animations() -> void:
 		"run",
 		make_frame(Rect2(100, 256, 100, 100))
 	)
-	sprite.sprite_frames = frames
+	if not is_bot and CustomDuckData.sprite_frames != null:
+		sprite.sprite_frames = CustomDuckData.sprite_frames
+	else:
+		sprite.sprite_frames = frames
 func make_frame(region: Rect2) -> AtlasTexture:
 	var frame := AtlasTexture.new()
 	frame.atlas = DUCK_SHEET

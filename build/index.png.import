@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7tspqwu0ixil"
-path="res://.godot/imported/Quack Racing.icon.png-b671475aca203345b3fe45cb2c892104.ctex"
+uid="uid://dtl4p2l1soxvb"
+path="res://.godot/imported/index.png-659c11691fe5279cf81f33eb936290a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://build/Quack Racing.icon.png"
-dest_files=["res://.godot/imported/Quack Racing.icon.png-b671475aca203345b3fe45cb2c892104.ctex"]
+source_file="res://build/index.png"
+dest_files=["res://.godot/imported/index.png-659c11691fe5279cf81f33eb936290a4.ctex"]
 
 [params]
 

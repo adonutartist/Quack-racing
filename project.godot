@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Quack Racing"
-run/main_scene="uid://bsry841qnmapx"
+run/main_scene="uid://dpujmsxvrj2lo"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+CustomDuckData="*uid://don548ax1mxkm"
 
 [display]
 

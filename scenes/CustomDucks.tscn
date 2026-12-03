@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ca5tgxx6h4q0h"]
+
+[ext_resource type="Script" uid="uid://cfwhdywnuatw6" path="res://scripts/custom_ducks.gd" id="1_gaqxi"]
+
+[node name="CustomDucks" type="Control" unique_id=1390919517]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gaqxi")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1601225646]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1493589695]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1436036058]
+layout_mode = 2
+text = "CUSTOM DUCKS"
+
+[node name="Instructions" type="Label" parent="MarginContainer/VBoxContainer" unique_id=455401153]
+layout_mode = 2
+text = "Create your own duck and bring it into the race :D
+First download the template by clicking the download button below.
+Then customise it. Then upload it back here, thats all :D"
+
+[node name="Rules" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1038133549]
+layout_mode = 2
+text = "Your sprite sheet must be a 414 x 528 PNG. Keep the ducks inside the designated frame areas. Don't chnage the frame positions or dimensions."
+
+[node name="PreviewCenter" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1002255208]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+
+[node name="PreviewContainer" type="SubViewportContainer" parent="MarginContainer/VBoxContainer/PreviewCenter" unique_id=1324875661]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="MarginContainer/VBoxContainer/PreviewCenter/PreviewContainer" unique_id=2012224089]
+handle_input_locally = false
+size = Vector2i(160, 160)
+render_target_update_mode = 4
+
+[node name="PreviewSprite" type="AnimatedSprite2D" parent="MarginContainer/VBoxContainer/PreviewCenter/PreviewContainer/PreviewViewport" unique_id=814032948]
+position = Vector2(80, 80)
+scale = Vector2(1.4, 1.4)
+
+[node name="DownloadTemplateButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1173670887]
+layout_mode = 2
+text = "Download Sprite Sheet Template"
+
+[node name="UploadButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1488191362]
+layout_mode = 2
+text = "Upload your Duck"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1225168471]
+layout_mode = 2
+text = "No custom duck uploaded."
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=34479821]
+layout_mode = 2
+text = "Back to menu."
+
+[node name="DuckFileDialog" type="FileDialog" parent="." unique_id=342965063]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png")

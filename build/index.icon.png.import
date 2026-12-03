@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bplw31egtjo48"
-path="res://.godot/imported/Quack Racing.apple-touch-icon.png-2e7c094f46134834f8fd1179c98d2519.ctex"
+uid="uid://evjqxx8s6jvl"
+path="res://.godot/imported/index.icon.png-96098a584bb713a61c1e8aa1df56a1bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://build/Quack Racing.apple-touch-icon.png"
-dest_files=["res://.godot/imported/Quack Racing.apple-touch-icon.png-2e7c094f46134834f8fd1179c98d2519.ctex"]
+source_file="res://build/index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-96098a584bb713a61c1e8aa1df56a1bb.ctex"]
 
 [params]
 
