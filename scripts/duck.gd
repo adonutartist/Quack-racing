@@ -29,6 +29,7 @@ var smash_power: float = 40.0
 var slowdown: float = 20.0
 var bot_smash_timer: float = 0.0
 var has_finished: bool = false
+var finish_rank: int = 0
 @onready var sprite: AnimatedSprite3D = $Sprite
 @onready var dust_particles: GPUParticles3D = $DustParticles
 const DUCK_SHEET := preload("res://assets/player sheet.png")

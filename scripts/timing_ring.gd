@@ -7,11 +7,11 @@ var end_hit_width: float = 6.0
 var perfect_width: float = 8.0
 var good_width: float = 22.0
 var race_progress: float = 0.0
-var active: bool = true
+var active: bool = false
 func set_race_progress(progress: float) -> void:
 	race_progress = clamp(progress, 0.0, 1.0)
 	queue_redraw()
-func free() -> void:
+func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	queue_redraw()
 func _process(delta: float) -> void:

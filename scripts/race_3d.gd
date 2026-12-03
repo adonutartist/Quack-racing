@@ -12,6 +12,7 @@ var race_started: bool = false
 var start_combo: Array[String] = []
 var combo_index: int = 0
 var combo_success: bool = true
+var finish_order: Array[CharacterBody3D] = []
 @onready var start_countdown_label: RichTextLabel = $HUD/StartCountdown
 @onready var timing_ring: Control = $HUD/TimingRing
 @onready var speed_gauge: Control = $HUD/Dashboard/SpeedGauge
@@ -32,6 +33,8 @@ var duck_y: float = -245.0
 @onready var player: CharacterBody3D = $Duck3D
 @onready var camera: Camera3D = $RaceCamera
 func _ready() -> void:
+	timing_ring.active = false
+	timing_ring.visible = false
 	generate_start_combo()
 	start_countdown_label.fit_content = true
 	start_countdown_label.scroll_active = false
@@ -98,6 +101,9 @@ func _process(delta: float) -> void:
 			animate_countdown_number(countdown_number)
 		else:
 			race_started = true
+			timing_ring.reset_target()
+			timing_ring.visible = true
+			timing_ring.active = true
 			start_countdown_label.text = "QUACK!"
 			if dash_pending:
 				trigger_jump_dash()
@@ -127,15 +133,24 @@ func _process(delta: float) -> void:
 				if child is CharacterBody3D:
 					child.race_started = true
 		return
+	for child in get_children():
+		if child is CharacterBody3D:
+			if child.has_finished and child.finish_rank == 0:
+				child.finish_rank = finish_order.size() + 1
+				finish_order.append(child)
 	var race_progress: float = clamp(
 		player.position.x / player.finish_x,
 		0.0,
 		1.0
 	)
-	timing_ring.set_race_progress(race_progress)
-	if Input.is_action_just_pressed("smash"):
-		var quality: String = timing_ring.get_hit_quality()
-		player.attempt_smash(quality)
+	if player.has_finished:
+		timing_ring.active = false
+		timing_ring.visible = false
+	else:
+		timing_ring.set_race_progress(race_progress)
+		if Input.is_action_just_pressed("smash"):
+			var quality: String = timing_ring.get_hit_quality()
+			player.attempt_smash(quality)
 	update_dashboard()
 func update_dashboard() -> void:
 	# SPEED / CLICKS PER SECOND
@@ -145,12 +160,18 @@ func update_dashboard() -> void:
 	fatigue_gauge.value = player.fatigue
 	
 	# POSITION
-	var racers: Array[Node] = []
+	var racers: Array[CharacterBody3D] = []
 	for child in get_children():
 		if child is CharacterBody3D:
 			racers.append(child)
 	racers.sort_custom(
-		func(a: Node, b: Node) -> bool:
+		func(a: CharacterBody3D, b: CharacterBody3D) -> bool:
+			if a.finish_rank > 0 and b.finish_rank > 0:
+				return a.finish_rank < b.finish_rank
+			if a.finish_rank > 0:
+				return true
+			if b.finish_rank > 0:
+				return false
 			return a.position.x > b.position.x
 	)
 	var player_position: int = racers.find(player) + 1
